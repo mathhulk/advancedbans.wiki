@@ -1,4 +1,3 @@
-# ab-web-addon
 A simple, but sleek, web addon for AdvancedBan.
 - You can find the example [here](https://mathhulk.me/github/ab-web-addon).
 
