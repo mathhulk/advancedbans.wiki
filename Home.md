@@ -1,90 +1,61 @@
-A simple, but sleek, web addon for AdvancedBan.
-- You can find the example [here](https://mathhulk.me/github/ab-web-addon).
-
-Data has been provided by [lucas2107](https://github.com/lucas2107).
+Simple and sleek website panel for AdvancedBan.
+- Example can be found at [here](https://mathhulk.net/ab-web-addon).
 
 ## Main Features
-- Host it on your own web server
-- Select themes from Bootswatch
+- Self-host
+- Bootswatch themes
 - Create custom themes
-- Translate using language files
-- List punishments by type
-- List punishments by user
-- View the state of a punishment
-- Graphs to represent statistics
-- Theme selection per user
-- Language selection per user
-- Live player count
-- Click to copy server IP
-- Custom support links
+- Language translations
+- Search punishment types
+- User profile and user search
+- Punishment states
+- Statistical graphing
+- Theme selection
+- Language selection
+- Live player count with IP address
+- Custom support link
 
 ## Requirements
-- PHP 5.6+ (7.0+ recommended)
+- PHP 7.0+
 - MySQLi PHP extension
 
-## Setup
-After you have uploaded all files to the wanted location on your web server, navigate to the variables PHP page at `/inc/include/variables.php` and open the file with a text editor. I would suggest [Notepad++](https://notepad-plus-plus.org). Here, you will be able to enter your database credentials. Save the file and you will be good to go.
+## Installation
+Clone ab-web-addon to a local file location. Navigate to the `private.php` file, which should be located at `include\private.php`. Open the file with a text editor, such as Notepad++ for desktop or Nano for command-line. Enter the credentials for your database in the appropriate place and continue.
 ```php
 <?php
 
-/*
- *	VARIABLES
- */
- 
-$__global = array(
-
-	// Do not touch this unless you really want to break something.
-	"version"=>"3.0.1",
+// PRIVATE
+$__private = array(
 	
-	// MySQL Connection
-	"mysql"=>array(
+	// DATABASE
+	"connection" => array(
 	
-		// Connection : Host
-		"host"=>"localhost",
-		
-		// User : Username
-		"user"=>"username",
-		
-		// User: Password
-		"password"=>"password",
-		
-		// Connection : Database
-		"database"=>"database"
-		
+		"host" => "host",
+		"user" => "user",
+		"password" => "password",
+		"database" => "database",
+		"table" => array(
+			"punishment" => "Punishments",
+			"log" => "PunishmentHistory"
+			)
 		),
-		
-	// Do not touch this unless you know what you are doing. ({UUID} and {USERNAME} are placeholders)
-	"api"=>array(
-		
-		// API : Skull
-		"skull"=>"https://visage.surgeplay.com/head/48/{UUID}",
-		
-		// API : Body
-		"body"=>"https://visage.surgeplay.com/full/512/{UUID}",
-		
-		// API : UUID
-		"uuid"=>"https://mcapi.cloudprotected.net/uuid/{USERNAME}"
-		
-		)
 		
 	);
 ```
-Please be careful when editing other values, as the version controls whether or not themes and languages can be used. Along with that, I would not suggest editing the APIs if you do not have PHP experience, as for the UUID API you will have to edit the path to the UUID via PHP (json_decode) in the `/pages/index.php` and `/pages/user.php` files.
 
-To easily configure the current available options and settings, open the `config.json` file located at `/inc/include/config.json` with a text editor. Here, you can edit the configuration for ab-web-addon. This is a JSON file, so I would suggest running the file through a JSON validator once you have finished editing it to make sure you have made no mistakes.
+Configuration options are also available for ab-web-addon. These options allow you to change how ab-web-addon functions. The configuration file for ab-web-addon is located at `include\public.json`. Once you have made changes to the configuration file, I would suggest placing the configuration file in a JSON validator to make sure you have not removed something you should not have.
 ```json
 {
-    "default_theme": "yeti",
-    "default_language": "en_US",
-    "default_time_zone": "America/Los_Angeles",
-    "table": "Punishments",
-    "history_table": "PunishmentHistory",
-    "skulls": false,
+    "default": {
+		"theme": "yeti",
+		"language": "en_US",
+		"time_zone": "America/Los_Angeles"
+	},
     "compact": false,
-    "ip_bans": true,
+    "ip_ban": true,
     "messages": {
-        "title": "AdvancedBan Web Addon",
-        "description": "A simple, but sleek, web addon for AdvancedBan."
+        "title": "ab-web-addon",
+        "description": "Simple and sleek website panel for AdvancedBan."
     },
     "player_count": {
         "enabled": true,
@@ -99,31 +70,24 @@ To easily configure the current available options and settings, open the `config
             "enabled": true,
             "link": "http://example.com/appeal"
         }
-    },
-	"pages": {
-		"list": 25,
-		"pagination": 9
-	},
-	"system": {
-		"https": false
-	}
+    }
 }
 ```
 
-## Languages
-Translating ab-web-addon is simple. Navigate to `/inc/languages/` and create a new file for your language, such as `pt_PT.json`. Then, copy the following template into that file. Finally, replace the terms on the right hand side with your translation. For example, `"credits": "Créditos"`.
+## Translations
+Translating ab-web-addon is simple. Translations are located in `include\languages` and all language files follow a simple format. To translate ab-web-addon for yourself, create a new file for your language. For example, `en_US.json` is used for the English language in the United States. Then, use the following template to make your translations.
 ```json
 {
-	"language": "English",
-	"version": "3.0.1",
+	"name": "English",
+	"author": "mathhulk",
 	"terms": {
 		"punishments": "Punishments",
 		"support": "Support",
 		"contact": "Contact",
 		"appeal": "Appeal",
-		"credits": "Credits",
+		"credit": "Credit",
 		"themes": "Themes",
-		"reset": "Reset",
+		"default": "Default",
 		"languages": "Languages",
 		"players": "Players",
 		"search": "Search for...",
@@ -143,7 +107,7 @@ Translating ab-web-addon is simple. Navigate to `/inc/languages/` and create a n
 		"reason": "Reason",
 		"operator": "Operator",
 		"date": "Date",
-		"end": "End",
+		"expires": "Expires",
 		"type": "Type",
 		"status": "Status",
 		"ban": "Ban",
@@ -163,15 +127,15 @@ Translating ab-web-addon is simple. Navigate to `/inc/languages/` and create a n
 		"warnings": "Warnings",
 		"temp_warnings": "Temp. Warnings",
 		"kicks": "Kicks",
-		"error_no_punishments": "No punishments could be listed on this page.",
+		"error_no_punishments": "No punishments could be listed on this page",
 		"error_not_evaluated": "N/A"
 	}
 }
 ```
-I am always looking for new translations. If you are fluent in another language, consider translating ab-web-addon and opening a pull request.
+Consider translating ab-web-addon into a language you are fluent in. Create a pull request and I will merge the translation into the master branch.
 
 ## Themes
-Just like adding languages, creating your own themes for ab-web-addon is simple and easy. However, ab-web-addon currently only supports the dynamic loading of themes based off of Bootstrap v3. The following is an example of the theme file structure.
+Like translating ab-web-addon, theming ab-web-addon is also simple. However, ab-web-addon will always load the core files for Bootstrap and follows a Bootstrap HTML structure. Themes are stored in `include\themes` and the following is an example of how themes are stored.
 ```
 themes /
 | - cerulean
@@ -180,23 +144,20 @@ themes /
     | - css /
         \ - bootstrap.min.css
     | - js
-    \ - config.json
+    \ - configuration.json
 ```
-All CSS stylesheets should be placed in the `css` directory and all JavaScript scripts should be placed in the `js` directory for your theme. Bootstrap will always be loaded before custom CSS stylesheets are and jQuery will always be loaded before custom JavaScript scripts are. 
+Static stylesheets and scripts should be placed in the appropriate `css` and `js` folders. As noted before, ab-web-addon will always load core Bootstrap files and jQuery before custom theme stylesheets and scripts.
 
-In order for your theme to be available for selection, you must also include a `config.json` file that follows the following template.
+The `configuration.json` file for your theme should follow this template.
 ```json
 {
-	"theme": "Cerulean",
-	"version": "3.0.1",
+	"name": "Cerulean",
 	"author": "Bootswatch"
 }
 ```
 
 ## Icons
-If you wish to change the icon, replace the icons from `/assets/img/` and `/assets/img/icons/` using a tool like https://www.favicon-generator.org/.
+To change the icons for ab-web-addon, replace the icon files located in `assets\img` and `assets\img\icons` and the `favicon.ico` file using a tool like https://www.favicon-generator.org.
 
-## Credit and Problems
-ab-web-addon was made using Bootstrap.
-
-AdvancedBan is maintained by Leoko. ([SpigotMC](https://www.spigotmc.org/resources/advancedban.8695/))
+## Credit
+The author of AdvancedBan is Leoko. Find AdvancedBan on [SpigotMC](https://www.spigotmc.org/resources/advancedban.8695/).
